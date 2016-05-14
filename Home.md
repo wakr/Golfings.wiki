@@ -1,0 +1,1 @@
+This repository contains my "golfed" code solutions to various problems.
