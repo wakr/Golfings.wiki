@@ -19,11 +19,12 @@
 # 2. Quicksort (not optimized)
 
 ```scala
-def divide(a: List[Int]): List[Int] = a match {
+ def qs(a: List[Int]): List[Int] = a match {
     case List() => Nil
     case p :: ys =>
-      val l = for (x <- a if x < p) yield x
-      val r = for (x <- a if x > p) yield x
-      divide(left) ++ List(p) ++ divide(right)
+      val l = a filter(_<p)
+      val r = a filter(_>p)
+      val m = a filter(_==p)
+      divide(l) ++ m ++ divide(r)
   }
 ```
